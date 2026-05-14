@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Progress | NutriSmart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> <span>NutriSmart</span>
+            </a>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+                <a href="planner.html"><i class="fas fa-utensils"></i> <span>Diet Planner</span></a>
+                <a href="meals.html"><i class="fas fa-pizza-slice"></i> <span>Meal Tracker</span></a>
+                <a href="track.html" class="active"><i class="fas fa-plus-circle"></i> <span>Log Progress</span></a>
+                <a href="reports.html"><i class="fas fa-chart-line"></i> <span>Reports</span></a>
+            </nav>
+            <div style="margin-top: auto; padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.1);">
+                <a href="#" onclick="logout()" class="sidebar-nav" style="color: #fca5a5;"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 2rem;">
+                <h2>Log Your Progress 📈</h2>
+                <p style="color: var(--text-muted);">Quickly update your current stats to keep your charts accurate.</p>
+            </header>
+
+            <div class="card" style="max-width: 500px;">
+                <form id="progressForm">
+                    <div class="form-group">
+                        <label>Current Weight (kg)</label>
+                        <input type="number" id="currentWeight" step="0.1" placeholder="e.g. 72.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Height (cm) <span style="font-weight: 400; color: var(--text-muted);">(optional)</span></label>
+                        <input type="number" id="currentHeight" placeholder="e.g. 175">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; padding: 1rem;">Save Log</button>
+                </form>
+            </div>
+
+            <div id="logMessage" style="margin-top: 1rem; font-weight: 500; color: var(--primary);"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById("progressForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const weight = document.getElementById("currentWeight").value;
+            const heightInput = document.getElementById("currentHeight").value;
+            
+            // Fetch existing reports to get height if needed
+            const res = await fetch(`api.php?action=get_reports`);
+            const reports = await res.json();
+            
+            let height = heightInput;
+            if (!height && reports.length > 0) {
+                const last = reports[reports.length - 1];
+                height = Math.sqrt(last.weight / last.bmi) * 100;
+            } else if (!height) {
+                alert("Please enter height for the first time.");
+                return;
+            }
+
+            const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+            let status = (bmi < 18.5) ? "Underweight" : (bmi < 25) ? "Normal" : "Overweight";
+
+            await fetch(`api.php?action=save_report`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    date: new Date().toLocaleDateString(),
+                    weight, bmi, status 
+                })
+            });
+            
+            document.getElementById("logMessage").innerText = "Successfully logged! Redirecting...";
+            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+        });
+    </script>
+</body>
+</html>

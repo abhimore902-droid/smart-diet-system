@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NutriSmart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> <span>NutriSmart</span>
+            </a>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="active"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+                <a href="planner.html"><i class="fas fa-utensils"></i> <span>Diet Planner</span></a>
+                <a href="meals.html"><i class="fas fa-pizza-slice"></i> <span>Meal Tracker</span></a>
+                <a href="track.html"><i class="fas fa-plus-circle"></i> <span>Log Progress</span></a>
+                <a href="reports.html"><i class="fas fa-chart-line"></i> <span>Reports</span></a>
+            </nav>
+            <div style="margin-top: auto; padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.1);">
+                <a href="#" onclick="logout()" class="sidebar-nav" style="color: #fca5a5;"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>Welcome back, <span id="userDisplayName">User</span>! 👋</h2>
+                <div id="currentDate" style="color: var(--text-muted); font-weight: 500;">May 6, 2026</div>
+            </header>
+
+            <div class="dashboard-grid" style="padding: 0; margin-bottom: 2rem;">
+                <!-- BMI Card -->
+                <div class="card stat-card">
+                    <div class="icon-box icon-emerald">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Current BMI</p>
+                        <h3 id="dashBMI">--</h3>
+                    </div>
+                </div>
+
+                <!-- Water Card -->
+                <div class="card stat-card">
+                    <div class="icon-box icon-blue">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Water Intake</p>
+                        <h3 id="dashWater">0 Glasses</h3>
+                    </div>
+                    <button onclick="addWater()" class="btn-primary" style="margin-left: auto; padding: 0.4rem 0.8rem; font-size: 0.8rem;">+1</button>
+                </div>
+
+                <!-- Weight Card -->
+                <div class="card stat-card">
+                    <div class="icon-box icon-orange">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Last Weight</p>
+                        <h3 id="dashWeight">-- kg</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+                <div class="card">
+                    <h3>Weekly Weight Progress</h3>
+                    <div class="chart-container">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Quick Tips 💡</h3>
+                    <ul style="list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <li style="font-size: 0.9rem; padding: 0.8rem; background: var(--bg-light); border-radius: 8px;">
+                            <strong>Hydration:</strong> Drinking water before meals can help with weight loss.
+                        </li>
+                        <li style="font-size: 0.9rem; padding: 0.8rem; background: var(--bg-light); border-radius: 8px;">
+                            <strong>Protein:</strong> Aim for 1.2g of protein per kg of body weight for muscle maintenance.
+                        </li>
+                        <li style="font-size: 0.9rem; padding: 0.8rem; background: var(--bg-light); border-radius: 8px;">
+                            <strong>Sleep:</strong> 7-8 hours of sleep is crucial for metabolic health.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize Dashboard
+        window.onload = function() {
+            const user = localStorage.getItem('currentUser');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('userDisplayName').innerText = user;
+            document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            updateDashboard();
+            showChart();
+        }
+    </script>
+</body>
+</html>

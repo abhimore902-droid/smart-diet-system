@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Reports | NutriSmart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> <span>NutriSmart</span>
+            </a>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+                <a href="planner.html"><i class="fas fa-utensils"></i> <span>Diet Planner</span></a>
+                <a href="meals.html"><i class="fas fa-pizza-slice"></i> <span>Meal Tracker</span></a>
+                <a href="track.html"><i class="fas fa-plus-circle"></i> <span>Log Progress</span></a>
+                <a href="reports.html" class="active"><i class="fas fa-chart-line"></i> <span>Reports</span></a>
+            </nav>
+            <div style="margin-top: auto; padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.1);">
+                <a href="#" onclick="logout()" class="sidebar-nav" style="color: #fca5a5;"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header style="margin-bottom: 2rem;">
+                <h2>Health Analytics 📊</h2>
+                <p style="color: var(--text-muted);">Track your journey and celebrate your milestones.</p>
+            </header>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3>Detailed Weight Trend</h3>
+                <div class="chart-container" style="height: 450px;">
+                    <canvas id="fullWeightChart"></canvas>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <div class="card">
+                    <h3>Weight History</h3>
+                    <table id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Weight</th>
+                                <th>BMI</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="card">
+                    <h3>Diet Report (Meal Logs)</h3>
+                    <table id="dietHistoryTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Meal</th>
+                                <th>Food</th>
+                                <th>Calories</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() {
+            showFullReport();
+            showFullChart();
+        }
+    </script>
+</body>
+</html>
